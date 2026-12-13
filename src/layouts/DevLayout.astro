@@ -1,0 +1,58 @@
+---
+import "@fontsource-variable/space-grotesk";
+import "@fontsource-variable/jetbrains-mono";
+import "@fontsource-variable/inter";
+import PageTransitions from "../components/layout/PageTransitions.astro";
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = "hcalarcon · dev",
+  description = "Software que se usa: menús digitales, pedidos, IoT y apps móviles.",
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <PageTransitions />
+  </head>
+
+  <body>
+    <div class="nav-glyph" aria-hidden="true">&lt;/&gt;</div>
+
+    <div transition:name="page" transition:animate="none" class="dev-root">
+      <slot />
+    </div>
+  </body>
+</html>
+
+<style is:global>
+  html {
+    background: #050607;
+  }
+
+  body {
+    margin: 0;
+    background: #050607;
+    color: #e8f0ea;
+    font-family: "Inter Variable", sans-serif;
+  }
+
+  .dev-root {
+    background: #050607;
+    min-height: 100vh;
+  }
+
+  .dev-root a {
+    color: #34d399;
+  }
+</style>

@@ -6,20 +6,31 @@ import Container from "../ui/Container.astro";
   class="sticky top-0 z-50 border-b border-(--border) bg-(--background)/85 backdrop-blur-xl print:hidden"
 >
   <Container>
-    <nav class="flex h-16 items-center justify-between">
-      <a
-        href="/"
-        class="font-heading text-sm font-semibold tracking-[0.3em] text-(--text)"
-      >
-        HCALARCON
+    <nav class="flex h-16 items-center justify-between gap-4">
+      <a href="/" class="font-heading text-lg font-bold text-(--text)">
+        Cristian Alarcón
       </a>
 
       <div class="flex items-center gap-5 text-sm md:gap-6">
         <a
-          href="/docencia"
-          class="text-(--text-muted) transition hover:text-(--text)"
+          href="/#ensenar"
+          class="hidden text-(--text-muted) transition hover:text-(--text) md:inline"
         >
-          Docencia
+          Cómo enseño
+        </a>
+
+        <a
+          href="/#proyectos"
+          class="hidden text-(--text-muted) transition hover:text-(--text) md:inline"
+        >
+          Proyectos
+        </a>
+
+        <a
+          href="/#trayectoria"
+          class="hidden text-(--text-muted) transition hover:text-(--text) md:inline"
+        >
+          Trayectoria
         </a>
 
         <a
@@ -30,10 +41,12 @@ import Container from "../ui/Container.astro";
         </a>
 
         <a
-          href="/contacto"
-          class="text-(--text-muted) transition hover:text-(--text)"
+          href="/dev"
+          aria-label="Ver el lado dev"
+          title="Lado dev"
+          class="flex h-11 w-11 items-center justify-center rounded-xl border border-(--border) font-mono text-sm font-semibold text-(--text-muted) transition hover:border-(--text) hover:text-(--text)"
         >
-          Contacto
+          &lt;/&gt;
         </a>
       </div>
     </nav>

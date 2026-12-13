@@ -3,64 +3,37 @@ import Container from "../components/ui/Container.astro";
 import Button from "../components/ui/Button.astro";
 ---
 
-<section class="section-base overflow-hidden">
+<section class="section-base">
   <Container>
-    <div class="grid items-center gap-16 lg:grid-cols-2">
-      <div>
-        <p class="mb-4 text-sm font-medium text-(--primary)">
-          Docencia · Tecnología · Proyectos reales
+    <div class="flex flex-wrap items-center gap-14">
+      <div class="flex min-w-0 flex-[999_1_480px] flex-col gap-6">
+        <p
+          class="text-sm uppercase tracking-[0.14em] text-(--text-muted)"
+        >
+          Docente técnico · EPET 12 · San Martín de los Andes
         </p>
 
-        <h1 class="max-w-3xl text-5xl font-bold tracking-tight md:text-6xl">
-          Educación técnica y desarrollo basado en proyectos reales.
+        <h1 class="max-w-3xl text-5xl font-bold md:text-6xl">
+          Enseño programación con proyectos que salen del aula.
         </h1>
 
-        <p class="mt-6 max-w-2xl text-lg leading-relaxed text-(--text-muted)">
-          Docente técnico y desarrollador web enfocado en integrar aprendizaje
-          práctico, herramientas actuales y experiencias reales de desarrollo.
+        <p class="max-w-2xl text-lg leading-relaxed text-(--text-muted)">
+          Analista Universitario de Sistemas (UNCAus). Trabajo con estudiantes
+          de 4to a 6to año que muchas veces no eligieron la especialidad, y mi
+          objetivo es que terminen queriéndola.
         </p>
 
-        <div class="mt-10 flex flex-wrap gap-4">
-          <Button href="/docencia"> Ver Docencia </Button>
-
-          <Button href="/cv" variant="secondary"> Descargar CV </Button>
+        <div class="flex flex-wrap gap-3">
+          <Button href="/cv">Ver y descargar CV</Button>
         </div>
       </div>
 
-      <div class="relative hidden lg:block">
-        <div
-          class="rounded-4xl border border-(--border) bg-(--surface) p-8 shadow-sm"
-        >
-          <div class="space-y-4">
-            <div
-              class="rounded-xl border border-(--border) bg-(--surface-muted) p-4"
-            >
-              <p class="text-sm text-(--text-muted)">
-                Construcción de Software
-              </p>
-
-              <p class="mt-2 font-medium">Aprendizaje basado en proyectos</p>
-            </div>
-
-            <div
-              class="rounded-xl border border-(--border) bg-(--surface-muted) p-4"
-            >
-              <p class="text-sm text-(--text-muted)">Desarrollo Web</p>
-
-              <p class="mt-2 font-medium">HTML · CSS · JavaScript · React</p>
-            </div>
-
-            <div
-              class="rounded-xl border border-(--border) bg-(--surface-muted) p-4"
-            >
-              <p class="text-sm text-(--text-muted)">Trabajo colaborativo</p>
-
-              <p class="mt-2 font-medium">
-                Git · Proyectos reales · IA aplicada
-              </p>
-            </div>
-          </div>
-        </div>
+      <div class="flex-[1_1_280px] max-w-xs">
+        <img
+          src="/images/profile.jpeg"
+          alt="Cristian Alarcón"
+          class="aspect-[4/5] w-full rounded-3xl object-cover"
+        />
       </div>
     </div>
   </Container>

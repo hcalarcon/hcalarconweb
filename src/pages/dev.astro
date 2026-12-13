@@ -1,0 +1,408 @@
+---
+import DevLayout from "../layouts/DevLayout.astro";
+
+const letters = "HCALARCON".split("");
+
+const menuRows = ["Entradas", "Principales", "Postres", "Bebidas"];
+
+const faces = [
+  { name: "TypeScript", bg: "#34D399", t: "rotateY(0deg)" },
+  { name: "React", bg: "#38BDF8", t: "rotateY(90deg)" },
+  { name: "Expo", bg: "#A78BFA", t: "rotateY(180deg)" },
+  { name: "Astro", bg: "#FB923C", t: "rotateY(-90deg)" },
+  { name: "Supabase", bg: "#4ADE80", t: "rotateX(90deg)" },
+  { name: "ESP32", bg: "#FACC15", t: "rotateX(-90deg)" },
+];
+
+const wall = [
+  { name: "AdminAulas", tag: "educación", color: "#A78BFA" },
+  { name: "Viandas Chapelco", tag: "cliente", color: "#38BDF8" },
+  { name: "Alarcodex", tag: "propio", color: "#34D399" },
+  { name: "Patagonian Devs", tag: "comunidad", color: "#F472B6" },
+  { name: "Filmmaker Studio", tag: "cliente", color: "#FB923C" },
+  { name: "Juegos JS", tag: "lab", color: "#FACC15" },
+];
+
+const panels = [
+  {
+    kicker: "// dev · docente · patagonia",
+    title: "Cristian Alarcón",
+    body: "Construyo software que se usa en San Martín de los Andes.",
+    stack: "",
+    color: "#34D399",
+  },
+  {
+    kicker: "01 · emprendimiento",
+    title: "Zapan",
+    body: "Pedidos directos para los locales de San Martín de los Andes. Sin comisión, con menú QR en tres idiomas.",
+    stack: "TypeScript · Mercado Pago · zapan.app",
+    color: "#FB923C",
+  },
+  {
+    kicker: "02 · emprendimiento",
+    title: "Buffet Tu Elección",
+    body: "Pedidos del buffet escolar desde el celular, sin filas en el recreo.",
+    stack: "TypeScript · Vercel",
+    color: "#FCD34D",
+  },
+  {
+    kicker: "03 · iot · EducaTIC 2026",
+    title: "VENTO",
+    body: "Un ESP32 mide monóxido de carbono, lo sube a Supabase y avisa al celular.",
+    stack: "C++ · Expo · Supabase · push",
+    color: "#FACC15",
+  },
+  {
+    kicker: "stack()",
+    title: "Seis caras",
+    body: "Lo que uso todos los días, en un solo cubo.",
+    stack: "TS · React · Expo · Astro · Supabase · ESP32",
+    color: "#38BDF8",
+  },
+  {
+    kicker: "ls ./proyectos",
+    title: "Y más",
+    body: "Apps para el aula, webs para clientes locales y juegos en el navegador.",
+    stack: "",
+    color: "#A78BFA",
+  },
+];
+---
+
+<DevLayout>
+  <div id="track" class="track">
+    <div class="stage">
+      <div id="grid" class="floor" aria-hidden="true"></div>
+      <div class="vignette" aria-hidden="true"></div>
+      <div id="glow" class="glow" aria-hidden="true"></div>
+
+      <h1 class="sr-only">hcalarcon, Cristian Alarcón. Desarrollador.</h1>
+
+      <div class="p3 title" aria-hidden="true">
+        <div class="p3 letters">
+          {letters.map((ch, i) => (
+            <span class="ltr" data-i={i} style={i === letters.length - 1 ? "color:#34D399" : ""}>{ch}</span>
+          ))}
+        </div>
+      </div>
+
+      <div class="p3 objwrap" aria-hidden="true">
+        <div id="phone" class="p3 phone">
+          <div id="screen" class="f body">
+            <div class="display">
+              <div id="logo" class="logo"><span>&lt;hc/&gt;</span></div>
+              <div id="menu" class="menu">
+                <div class="menu-title">Zapan</div>
+                <div class="menu-hero"></div>
+                {menuRows.map((name) => (
+                  <div class="mrow"><span>{name}</span><span class="chev">›</span></div>
+                ))}
+              </div>
+            </div>
+            <div class="lab l1">── pantalla + app Expo</div>
+          </div>
+
+          <div id="pcb" class="f pcb">
+            <div class="chip">ESP32</div>
+            <div class="sensor">MQ-7</div>
+            <div class="trace t1"></div>
+            <div class="trace t2"></div>
+            <div class="lab l2">── ESP32 + sensor de CO</div>
+          </div>
+
+          <div id="bat" class="f bat">
+            <div class="lab l3">── datos a Supabase</div>
+          </div>
+
+          <div id="back" class="f body back">
+            <div class="display buffet">
+              <div class="menu-title">Buffet</div>
+              <div class="sub">Elegí y retirá en el recreo</div>
+              <div class="tiles">
+                <div style="background:#FDBA74"></div>
+                <div style="background:#FCD34D"></div>
+                <div style="background:#86EFAC"></div>
+                <div style="background:#93C5FD"></div>
+              </div>
+              <div class="order">Pedir</div>
+            </div>
+          </div>
+
+          <div class="f side s1"></div>
+          <div class="f side s2"></div>
+        </div>
+
+        <div id="cube" class="p3 cube">
+          {faces.map((c) => (
+            <div class="f face" style={`background:${c.bg};transform:${c.t} translateZ(110px)`}>{c.name}</div>
+          ))}
+        </div>
+      </div>
+
+      <div id="wall" class="p3 wallwrap" aria-hidden="true">
+        <div id="wallgrid" class="p3 wallgrid">
+          {wall.map((w) => (
+            <div class="wcard" style={`--c:${w.color}`}>
+              <span class="wtag">{w.tag}</span>
+              <span class="wname">{w.name}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {panels.map((s, i) => (
+        <div class="panel" data-i={i} style={`--c:${s.color}`}>
+          <span class="kicker">{s.kicker}</span>
+          <h2>{s.title}</h2>
+          <p>{s.body}</p>
+          {s.stack && <span class="stack">{s.stack}</span>}
+        </div>
+      ))}
+
+      <header class="top">
+        <a href="/" class="brand">~/hcalarcon</a>
+        <nav>
+          <a href="/catalogo">./catalogo</a>
+          <a href="/" aria-label="Ir al modo profe">cd ../profe</a>
+        </nav>
+      </header>
+
+      <div class="hud">
+        <span id="num" class="num">01</span><span>/ 06</span>
+        <div class="bar"><div id="barfill"></div></div>
+        <span id="hint" class="hint">scroll ↓</span>
+      </div>
+      <div id="end" class="end">hernaldo.alar@gmail.com</div>
+    </div>
+  </div>
+</DevLayout>
+
+<style>
+  .track { height: 800vh; position: relative; }
+  .stage { position: sticky; top: 0; height: 100vh; height: 100dvh; min-height: 560px; overflow: hidden; perspective: 1400px; background: #050607; }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .p3 { transform-style: preserve-3d; }
+  .f { position: absolute; inset: 0; backface-visibility: hidden; box-sizing: border-box; }
+
+  .floor { position: absolute; left: -50%; right: -50%; bottom: -30%; height: 90%; transform: rotateX(76deg); transform-origin: 50% 100%; background-image: linear-gradient(rgba(52,211,153,.22) 1px, transparent 1px), linear-gradient(90deg, rgba(52,211,153,.22) 1px, transparent 1px); background-size: 80px 80px; opacity: .55; }
+  .vignette { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 40%, rgba(5,6,7,0) 20%, #050607 75%); }
+  .glow { position: absolute; width: 700px; height: 700px; left: 62%; top: 50%; margin: -350px 0 0 -350px; border-radius: 50%; background: radial-gradient(circle, var(--g, rgba(52,211,153,.16)), rgba(5,6,7,0) 65%); transition: background .6s; }
+
+  .title { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; pointer-events: none; }
+  .letters { display: flex; gap: .02em; font: 700 clamp(44px, 11.5vw, 190px) / 1 "Space Grotesk Variable", sans-serif; letter-spacing: -.04em; }
+  .ltr { display: inline-block; }
+
+  .objwrap { position: absolute; left: 62%; top: 50%; width: 0; height: 0; }
+  .phone { position: absolute; left: -130px; top: -265px; width: 260px; height: 530px; }
+  .phone > .f { opacity: 0; }
+  .body { border-radius: 38px; background: #0B0F0E; border: 2px solid #2C3A33; padding: 14px; }
+  .display { position: relative; width: 100%; height: 100%; border-radius: 26px; overflow: hidden; background: #F7F5F0; }
+  .logo { position: absolute; inset: 0; background: #07090C; display: flex; align-items: center; justify-content: center; font: 600 44px "JetBrains Mono Variable", monospace; color: #34D399; }
+  .menu { position: absolute; inset: 0; padding: 26px 18px; display: flex; flex-direction: column; gap: 12px; color: #1C1B19; opacity: 0; }
+  .menu-title { font: 700 24px "Space Grotesk Variable", sans-serif; }
+  .menu-hero { height: 92px; border-radius: 14px; background: linear-gradient(135deg, #FB923C, #F43F5E); }
+  .mrow { display: flex; justify-content: space-between; align-items: center; padding: 11px 12px; border-radius: 12px; background: #fff; border: 1px solid #E6E1D6; font-size: 14px; font-weight: 500; }
+  .chev { color: #FB923C; }
+  .pcb { left: 10px; right: 10px; top: 10px; bottom: 10px; border-radius: 30px; background: #0B3D2E; border: 1px solid #1F7A55; opacity: 0; }
+  .chip { position: absolute; left: 50px; top: 60px; width: 120px; height: 90px; border-radius: 6px; background: #111; border: 1px solid #555; display: flex; align-items: center; justify-content: center; font: 600 11px "JetBrains Mono Variable", monospace; color: #9CA3AF; }
+  .sensor { position: absolute; left: 80px; top: 230px; width: 80px; height: 80px; border-radius: 50%; background: #FACC15; box-shadow: 0 0 40px rgba(250,204,21,.6); display: flex; align-items: center; justify-content: center; font: 600 12px "JetBrains Mono Variable", monospace; color: #050607; animation: pulse 1.4s ease-in-out infinite; }
+  .trace { position: absolute; left: 40px; height: 2px; background: #34D399; }
+  .t1 { right: 40px; top: 380px; } .t2 { right: 90px; top: 400px; }
+  .bat { left: 24px; right: 24px; top: 60px; bottom: 60px; border-radius: 18px; background: #1F2937; border: 1px solid #374151; opacity: 0; }
+  .back { transform: rotateY(180deg); }
+  .buffet { background: #FFF7ED; padding: 26px 18px; box-sizing: border-box; display: flex; flex-direction: column; gap: 12px; color: #1C1B19; }
+  .sub { font-size: 13px; color: #5E5A52; }
+  .tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .tiles div { height: 86px; border-radius: 14px; }
+  .order { margin-top: auto; height: 48px; border-radius: 14px; background: #1C1B19; color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 600; }
+  .side { left: 116px; width: 28px; right: auto; background: #1A2420; }
+  .s1 { transform: rotateY(90deg) translateZ(130px); } .s2 { transform: rotateY(-90deg) translateZ(130px); }
+  .lab { position: absolute; left: 280px; top: 40%; white-space: nowrap; font: 600 13px "JetBrains Mono Variable", monospace; opacity: 0; }
+  .l1 { color: #34D399; } .l2 { color: #FACC15; left: 270px; } .l3 { color: #A9B8AE; left: 256px; }
+
+  .cube { position: absolute; left: -110px; top: -110px; width: 220px; height: 220px; }
+  .face { border: 1px solid rgba(255,255,255,.25); display: flex; align-items: center; justify-content: center; font: 700 26px "Space Grotesk Variable", sans-serif; color: #050607; backface-visibility: visible; opacity: 0; }
+
+  .wallwrap { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; pointer-events: none; }
+  .wallgrid { display: grid; grid-template-columns: repeat(3, minmax(0, 220px)); gap: 18px; transform: rotateX(22deg) rotateY(-16deg); }
+  .wcard { height: 130px; box-sizing: border-box; padding: 18px; border-radius: 16px; border: 1px solid var(--c); background: rgba(12,17,16,.85); opacity: 0; display: flex; flex-direction: column; justify-content: space-between; }
+  .wtag { font: 600 12px "JetBrains Mono Variable", monospace; color: var(--c); }
+  .wname { font: 700 22px "Space Grotesk Variable", sans-serif; color: #E8F0EA; }
+
+  .panel { position: absolute; left: 6vw; top: 50%; width: min(400px, 88vw); display: flex; flex-direction: column; gap: 14px; pointer-events: none; opacity: 0; transform: translateY(-50%); }
+  .kicker { font: 600 13px "JetBrains Mono Variable", monospace; color: var(--c); }
+  .panel h2 { margin: 0; font: 700 clamp(40px, 5vw, 56px) / .95 "Space Grotesk Variable", sans-serif; letter-spacing: -.03em; }
+  .panel p { margin: 0; font-size: 18px; line-height: 1.55; color: #A9B8AE; }
+  .stack { font: 400 13px "JetBrains Mono Variable", monospace; color: #6B7C72; }
+
+  .top { position: absolute; left: 0; right: 0; top: 0; padding: 22px 32px; display: flex; justify-content: space-between; align-items: center; font: 600 14px "JetBrains Mono Variable", monospace; z-index: 5; }
+  .top a { text-decoration: none; min-height: 44px; display: flex; align-items: center; }
+  .brand { color: #E8F0EA !important; }
+  .top nav { display: flex; gap: 28px; }
+  .top nav a { color: #A9B8AE !important; }
+
+  .hud { position: absolute; left: 32px; right: 32px; bottom: 26px; display: flex; align-items: center; gap: 18px; font: 400 13px "JetBrains Mono Variable", monospace; color: #6B7C72; }
+  .num { color: #E8F0EA; }
+  .bar { flex: 1; height: 1px; background: #1F2A24; position: relative; }
+  .bar div { position: absolute; left: 0; top: 0; height: 1px; width: 0; background: #34D399; }
+  .hint { animation: hint 1.6s ease-in-out infinite; }
+  .end { position: absolute; left: 0; right: 0; bottom: 64px; text-align: center; font: 400 12px "JetBrains Mono Variable", monospace; color: #6B7C72; opacity: 0; }
+
+  @keyframes pulse { 50% { opacity: .35; } }
+  @keyframes hint { 50% { transform: translateY(8px); opacity: .4; } }
+
+  @media (max-width: 760px) {
+    .objwrap { left: 50%; top: 36%; }
+    .panel { left: 24px; right: 24px; top: auto; bottom: 90px; width: auto; transform: none; }
+    .glow { left: 50%; top: 36%; }
+    .lab { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .sensor, .hint { animation: none; }
+  }
+</style>
+
+<script>
+  const cl = (v: number) => Math.max(0, Math.min(1, v));
+  const ez = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+  const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
+
+  const GLOWS = [
+    "rgba(52,211,153,.16)", "rgba(251,146,60,.20)", "rgba(252,211,77,.18)",
+    "rgba(250,204,21,.20)", "rgba(56,189,248,.18)", "rgba(167,139,250,.18)",
+  ];
+  // [desde, hasta] de cada panel de texto, como fracción del scroll
+  const SCENES: [number, number][] = [
+    [0.08, 0.12], [0.16, 0.31], [0.37, 0.49], [0.55, 0.69], [0.75, 0.85], [0.91, 1.5],
+  ];
+  const STARTS = [0.14, 0.33, 0.51, 0.72, 0.88];
+
+  function init() {
+    const track = document.getElementById("track");
+    if (!track) return;
+    const $ = (id: string) => document.getElementById(id) as HTMLElement;
+    const letters = [...document.querySelectorAll<HTMLElement>(".ltr")];
+    const rows = [...document.querySelectorAll<HTMLElement>(".mrow")];
+    const labs = [...document.querySelectorAll<HTMLElement>(".lab")];
+    const sides = [...document.querySelectorAll<HTMLElement>(".side")];
+    const cards = [...document.querySelectorAll<HTMLElement>(".wcard")];
+    const panels = [...document.querySelectorAll<HTMLElement>(".panel")];
+    const faces = [...document.querySelectorAll<HTMLElement>(".face")];
+    const el = {
+      grid: $("grid"), glow: $("glow"), phone: $("phone"), screen: $("screen"), pcb: $("pcb"),
+      bat: $("bat"), back: $("back"), logo: $("logo"), menu: $("menu"), cube: $("cube"),
+      wall: $("wall"), wallgrid: $("wallgrid"), num: $("num"), bar: $("barfill"),
+      hint: $("hint"), end: $("end"),
+    };
+
+    let p = 0, mx = 0, my = 0, raf = 0;
+
+    function render() {
+      raf = 0;
+      const seg = (a: number, b: number) => cl((p - a) / (b - a));
+
+      const intro = ez(seg(0.01, 0.12));
+      const appear = ez(seg(0.04, 0.15));
+      const menuK = seg(0.14, 0.24);
+      const flip = ez(seg(0.33, 0.45));
+      const expl = ez(seg(0.51, 0.63));
+      const fade = ez(seg(0.7, 0.78));
+      const cubeIn = ez(seg(0.72, 0.82));
+      const cubeOut = ez(seg(0.86, 0.93));
+      const wallIn = ez(seg(0.88, 0.98));
+
+      // título: las letras salen volando hacia la cámara
+      letters.forEach((l, i) => {
+        const d = i - (letters.length - 1) / 2;
+        const z = intro * (500 + Math.abs(d) * 160);
+        l.style.transform = `translate3d(${intro * d * 90}px,${my * -10}px,${z}px) rotateY(${intro * d * 14 + mx * 6}deg)`;
+        l.style.opacity = String(1 - intro);
+      });
+
+      // celular: aparece, da media vuelta y se desarma en capas
+      const rx = lerp(55, 8, appear) + 50 * expl - my * 8;
+      const ry = lerp(-50, -18, appear) * (1 - expl) + 180 * flip + 180 * expl + mx * 14;
+      const rz = -32 * expl;
+      const sc = lerp(0.5, 1, appear) * (1 - 0.5 * fade);
+      el.phone.style.transform = `translateY(${lerp(260, 0, appear)}px) rotateX(${rx}deg) rotateY(${ry}deg) rotateZ(${rz}deg) scale(${sc})`;
+      const phoneO = cl(appear * 1.5) * (1 - fade);
+      el.logo.style.opacity = String(1 - menuK);
+      el.menu.style.opacity = String(menuK);
+      rows.forEach((r, i) => {
+        const k = cl((menuK - i * 0.15) / 0.4);
+        r.style.transform = `translateX(${(1 - k) * 60}px)`;
+        r.style.opacity = String(k);
+      });
+      el.screen.style.transform = `translateZ(${lerp(14, 230, expl)}px)`;
+      el.pcb.style.transform = `translateZ(${lerp(4, 70, expl)}px)`;
+      el.bat.style.transform = `translateZ(${lerp(-6, -80, expl)}px)`;
+      el.back.style.transform = `translateZ(${lerp(-14, -230, expl)}px) rotateY(180deg)`;
+      // la opacidad va en cada capa: en el contenedor 3D aplanaría la escena
+      el.screen.style.opacity = el.back.style.opacity = String(phoneO);
+      el.pcb.style.opacity = el.bat.style.opacity = String(cl(expl * 3) * phoneO);
+      sides.forEach((s) => (s.style.opacity = String((1 - expl) * phoneO)));
+      labs.forEach((l) => (l.style.opacity = String(expl * (1 - fade))));
+
+      // cubo con el stack
+      el.cube.style.transform = `scale(${cubeIn * (1 - 0.4 * cubeOut)}) rotateX(${-25 + p * 520 - my * 10}deg) rotateY(${p * 780 + mx * 20}deg)`;
+      faces.forEach((f) => (f.style.opacity = String(cubeIn * (1 - cubeOut))));
+
+      // pared de proyectos
+      el.wallgrid.style.transform = `rotateX(22deg) rotateY(-16deg) translateY(${(1 - wallIn) * 120}px)`;
+      cards.forEach((c, i) => {
+        c.style.transform = `translateZ(${(1 - cl((wallIn - i * 0.08) / 0.5)) * -900}px)`;
+        c.style.opacity = String(wallIn);
+      });
+
+      // textos
+      const w = 0.035;
+      panels.forEach((pn, i) => {
+        const [a, b] = SCENES[i];
+        const o = cl(Math.min((p - (a - w)) / w, (b + w - p) / w));
+        pn.style.opacity = String(o);
+        pn.style.setProperty("--y", `${(1 - o) * 40}px`);
+        pn.style.transform = window.innerWidth > 760
+          ? `translateY(calc(-50% + ${(1 - o) * 40}px))`
+          : `translateY(${(1 - o) * 40}px)`;
+      });
+
+      let scene = 1;
+      STARTS.forEach((t, i) => { if (p >= t) scene = i + 2; });
+      el.num.textContent = "0" + scene;
+      el.glow.style.setProperty("--g", GLOWS[scene - 1]);
+      el.grid.style.backgroundPosition = `0 ${p * 2400}px`;
+      el.bar.style.width = `${p * 100}%`;
+      el.hint.style.opacity = p < 0.03 ? "1" : "0";
+      el.end.style.opacity = String(cl((p - 0.95) / 0.04));
+    }
+
+    const schedule = () => { if (!raf) raf = requestAnimationFrame(render); };
+    const onScroll = () => {
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      p = max > 0 ? window.scrollY / max : 0;
+      schedule();
+    };
+    const onMove = (e: MouseEvent) => {
+      mx = (e.clientX / window.innerWidth) * 2 - 1;
+      my = (e.clientY / window.innerHeight) * 2 - 1;
+      schedule();
+    };
+
+    window.scrollTo(0, 0);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    window.addEventListener("mousemove", onMove, { passive: true });
+    onScroll();
+    render();
+
+    // al salir de la página (navegación sin recarga) se sueltan los listeners
+    document.addEventListener("astro:before-swap", () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+      window.removeEventListener("mousemove", onMove);
+      if (raf) cancelAnimationFrame(raf);
+    }, { once: true });
+  }
+
+  document.addEventListener("astro:page-load", init);
+</script>

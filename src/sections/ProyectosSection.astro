@@ -1,0 +1,24 @@
+---
+import Container from "../components/ui/Container.astro";
+import { proyectosAula } from "../data/proyectos";
+---
+
+<section id="proyectos">
+  <Container>
+    <div class="section-base flex flex-col gap-8">
+      <h2 class="text-4xl font-bold">Proyectos con estudiantes</h2>
+
+      <div class="grid gap-5 md:grid-cols-3">
+        {
+          proyectosAula.map((p) => (
+            <div class="flex flex-col gap-3 rounded-2xl border border-(--border) bg-(--surface) p-7 transition duration-300 hover:-translate-y-1 hover:shadow-[0_10px_30px_rgba(28,27,25,0.08)]">
+              <span class="text-xs text-(--text-muted)">{p.tag}</span>
+              <h3 class="text-2xl font-semibold">{p.name}</h3>
+              <p class="leading-relaxed text-(--text-muted)">{p.description}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </Container>
+</section>

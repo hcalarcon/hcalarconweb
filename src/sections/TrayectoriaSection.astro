@@ -1,0 +1,88 @@
+---
+import Container from "../components/ui/Container.astro";
+import { cvData } from "../data/cv";
+
+const timeline = [
+  {
+    years: "2022 – hoy",
+    title: "EPET 12",
+    text: cvData.epet.map((m) => m.title).join(", "),
+  },
+  {
+    years: "2022 – 2023",
+    title: "CPEM 57, 13 y 28",
+    text: "Informática y alfabetización tecnológica en nivel medio",
+  },
+  {
+    years: cvData.experience[0].years,
+    title: cvData.experience[0].institution,
+    text: "Soporte TI, Moodle y capacitación docente",
+  },
+  {
+    years: cvData.experience[1].years,
+    title: "UNCAus",
+    text: "Pasantía en edición de contenido educativo",
+  },
+];
+
+const history = cvData.teachingScore.history;
+const num = (s: string) => parseFloat(s.replace(",", "."));
+const max = num(cvData.teachingScore.max);
+---
+
+<section id="trayectoria" class="border-t border-(--border) bg-(--surface)">
+  <Container>
+    <div class="section-base flex flex-wrap gap-14">
+      <div class="flex min-w-0 flex-[999_1_480px] flex-col gap-7">
+        <h2 class="text-4xl font-bold">Trayectoria</h2>
+
+        <div class="flex flex-col border-l-2 border-(--border) pl-6">
+          {
+            timeline.map((t) => (
+              <div class="pb-6 last:pb-0">
+                <div class="text-sm font-semibold text-(--primary)">
+                  {t.years}
+                </div>
+                <div class="mt-1 text-lg font-semibold">{t.title}</div>
+                <div class="mt-1 leading-relaxed text-(--text-muted)">
+                  {t.text}
+                </div>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+
+      <div
+        class="flex flex-[1_1_280px] flex-col gap-4 self-start rounded-2xl border border-(--border) bg-(--background) p-8"
+      >
+        <div class="text-sm text-(--text-muted)">Puntaje docente</div>
+
+        <div class="font-heading text-6xl font-bold leading-none">
+          {cvData.teachingScore.current.split(",")[0]}<span
+            class="text-3xl text-(--text-muted)">/{cvData.teachingScore.max}</span
+          >
+        </div>
+
+        <div class="flex h-24 items-end gap-3">
+          {
+            history.map((h, i) => (
+              <div class="flex flex-1 flex-col items-center gap-1.5">
+                <div
+                  class={`w-full rounded ${i === 0 ? "bg-(--primary)/40" : "bg-(--primary)"}`}
+                  style={`height:${(num(h.score) / max) * 68}px`}
+                />
+                <span class="text-xs text-(--text-muted)">{h.year}</span>
+              </div>
+            ))
+          }
+        </div>
+
+        <div class="text-sm text-(--text-muted)">
+          De {history[0].score.split(",")[0]} a {cvData.teachingScore.max} puntos
+          desde {history[0].year}
+        </div>
+      </div>
+    </div>
+  </Container>
+</section>

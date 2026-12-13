@@ -2,21 +2,22 @@
 
 @import "@fontsource-variable/inter";
 @import "@fontsource-variable/sora";
+@import "@fontsource-variable/fraunces";
 
 :root {
   /* Colors */
-  --background: #f7f7f5;
+  --background: #f7f5f0;
   --surface: #ffffff;
-  --surface-muted: #f3f4f6;
+  --surface-muted: #efece4;
 
-  --text: #111827;
-  --text-muted: #5f6b7a;
+  --text: #1c1b19;
+  --text-muted: #5e5a52;
 
-  --border: #e5e7eb;
+  --border: #e6e1d6;
 
-  --primary: #0f766e;
-  --primary-hover: #115e59;
-  --primary-soft: #d1fae5;
+  --primary: #1f4e79;
+  --primary-hover: #163a5c;
+  --primary-soft: #dbe7f3;
 
   /* Radius */
   --radius-sm: 0.5rem;
@@ -28,7 +29,7 @@
   --shadow-soft: 0 10px 30px rgba(15, 23, 42, 0.06);
 
   /* Fonts */
-  --font-heading: "Sora Variable", sans-serif;
+  --font-heading: "Fraunces Variable", Georgia, serif;
   --font-body: "Inter Variable", sans-serif;
 }
 
@@ -55,7 +56,7 @@
   body {
     margin: 0;
     background:
-      radial-gradient(circle at top, rgba(15, 118, 110, 0.06), transparent 18%),
+      radial-gradient(circle at top, rgba(31, 78, 121, 0.05), transparent 18%),
       var(--background);
     color: var(--text);
     font-family: var(--font-body);

@@ -1,0 +1,284 @@
+---
+import DevLayout from "../layouts/DevLayout.astro";
+import { catalogo } from "../data/proyectos";
+---
+
+<DevLayout
+  title="Catálogo · hcalarcon"
+  description="Productos de hcalarcon. Las demos se están cargando."
+>
+  <div class="page">
+    <header class="top">
+      <a href="/" class="brand">~/hcalarcon</a>
+      <a href="/dev" class="nav">cd ../dev</a>
+    </header>
+
+    <div class="tape" role="status">
+      <span>EN CONSTRUCCIÓN · LAS DEMOS SE VAN CARGANDO</span>
+    </div>
+
+    <section class="intro">
+      <span class="kicker">ls ./productos</span>
+      <h1>Catálogo<span>.</span></h1>
+      <p>
+        Productos que uso y mantengo. Cada uno va a tener su demo para probar
+        acá mismo.
+      </p>
+    </section>
+
+    <section class="grid">
+      <article class="prod featured">
+        <div class="featured-text">
+          <span class="badge">destacado · zapan.app</span>
+          <h2>Zapan</h2>
+          <p>
+            La plataforma de pedidos de San Martín de los Andes: locales, bares
+            y rotiserías reciben pedidos directos en un panel, con menú QR en
+            tres idiomas y cuota fija, sin comisión por pedido.
+          </p>
+          <a href="https://zapan.app/locales" target="_blank" rel="noopener"
+            >zapan.app ↗</a
+          >
+        </div>
+        <div class="demo-slot">acá va la demo de Zapan</div>
+      </article>
+
+      {
+        catalogo.map((p) => (
+          <article class="prod" style={`--ry:${p.rotate}deg`}>
+            <div class="thumb" style={`background:${p.bg}`} />
+            <div class="meta">
+              <span style={`color:${p.color}`}>{p.tag}</span>
+              <span class="soon">demo próximamente</span>
+            </div>
+            <h3>{p.name}</h3>
+            <p>{p.description}</p>
+          </article>
+        ))
+      }
+    </section>
+
+    <footer class="foot">hernaldo.alar@gmail.com</footer>
+  </div>
+</DevLayout>
+
+<style>
+  .page {
+    min-height: 100vh;
+    overflow: hidden;
+    font-family: "Inter Variable", sans-serif;
+  }
+
+  .top {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 22px 32px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font: 600 14px "JetBrains Mono Variable", monospace;
+  }
+
+  .brand {
+    color: #e8f0ea !important;
+    text-decoration: none;
+  }
+
+  .nav {
+    color: #a9b8ae !important;
+    text-decoration: none;
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+  }
+
+  .tape {
+    transform: rotate(-2deg);
+    margin: 24px -40px 0;
+    padding: 12px 0;
+    background-color: #facc15;
+    background-image: repeating-linear-gradient(
+      45deg,
+      #facc15 0 20px,
+      #050607 20px 40px
+    );
+    background-size: 400px 100%;
+    text-align: center;
+    font: 700 15px "JetBrains Mono Variable", monospace;
+    color: #050607;
+    animation: tape 18s linear infinite;
+  }
+
+  .tape span {
+    background: #facc15;
+    padding: 4px 16px;
+  }
+
+  @keyframes tape {
+    to {
+      background-position: 400px 0;
+    }
+  }
+
+  .intro {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 72px 32px 40px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .kicker {
+    font: 600 13px "JetBrains Mono Variable", monospace;
+    color: #34d399;
+  }
+
+  h1 {
+    margin: 0;
+    font: 700 clamp(56px, 10vw, 96px) / 0.9 "Space Grotesk Variable", sans-serif;
+    letter-spacing: -0.04em;
+  }
+
+  h1 span {
+    color: #fb923c;
+  }
+
+  .intro p {
+    margin: 0;
+    font-size: 18px;
+    line-height: 1.6;
+    color: #a9b8ae;
+    max-width: 560px;
+  }
+
+  .grid {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 32px 32px 96px;
+    perspective: 1600px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 28px;
+  }
+
+  .prod {
+    transform: rotateX(10deg) rotateY(var(--ry, 0deg));
+    transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+    border-radius: 20px;
+    border: 1px solid #1f2a24;
+    background: #0c1110;
+    padding: 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    min-height: 300px;
+    box-sizing: border-box;
+  }
+
+  .prod:hover {
+    transform: rotateX(0) rotateY(0) translateZ(30px);
+  }
+
+  .featured {
+    grid-column: 1 / -1;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 32px;
+    padding: 36px;
+    border-color: #34d399;
+    border-radius: 24px;
+    transform: rotateX(8deg) rotateY(-6deg);
+  }
+
+  .featured-text {
+    flex: 999 1 380px;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    align-items: flex-start;
+  }
+
+  .badge {
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: #34d399;
+    color: #050607;
+    font: 600 12px "JetBrains Mono Variable", monospace;
+  }
+
+  h2 {
+    margin: 0;
+    font: 700 clamp(44px, 7vw, 64px) / 0.95 "Space Grotesk Variable", sans-serif;
+    letter-spacing: -0.03em;
+  }
+
+  .featured p {
+    margin: 0;
+    font-size: 18px;
+    line-height: 1.55;
+    color: #a9b8ae;
+  }
+
+  .demo-slot {
+    flex: 1 1 320px;
+    height: 220px;
+    border-radius: 16px;
+    border: 1px dashed #2c3a33;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font: 400 13px "JetBrains Mono Variable", monospace;
+    color: #6b7c72;
+  }
+
+  .thumb {
+    height: 120px;
+    border-radius: 12px;
+  }
+
+  .meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font: 600 12px "JetBrains Mono Variable", monospace;
+  }
+
+  .soon {
+    color: #6b7c72;
+  }
+
+  h3 {
+    margin: 0;
+    font: 700 28px "Space Grotesk Variable", sans-serif;
+  }
+
+  .prod p {
+    margin: 0;
+    color: #a9b8ae;
+    line-height: 1.5;
+    font-size: 15px;
+  }
+
+  .foot {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 32px 32px;
+    font: 400 12px "JetBrains Mono Variable", monospace;
+    color: #6b7c72;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .tape {
+      animation: none;
+    }
+
+    .prod,
+    .prod:hover {
+      transition: none;
+      transform: none;
+    }
+  }
+</style>

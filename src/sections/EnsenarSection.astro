@@ -1,0 +1,25 @@
+---
+import Container from "../components/ui/Container.astro";
+import { cvData } from "../data/cv";
+---
+
+<section id="ensenar" class="border-y border-(--border) bg-(--surface)">
+  <Container>
+    <div class="section-base flex flex-col gap-10">
+      <h2 class="text-4xl font-bold">Cómo enseño</h2>
+
+      <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        {
+          cvData.methodology.map((item) => (
+            <div class="rounded-2xl border border-(--border) bg-(--background) p-7 transition duration-300 hover:-translate-y-1 hover:shadow-[0_10px_30px_rgba(28,27,25,0.08)]">
+              <h3 class="text-lg font-semibold">{item.title}</h3>
+              <p class="mt-3 leading-relaxed text-(--text-muted)">
+                {item.description}
+              </p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </Container>
+</section>

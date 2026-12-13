@@ -1,0 +1,26 @@
+---
+import { ClientRouter } from "astro:transitions";
+import "../../styles/transitions.css";
+---
+
+<ClientRouter />
+
+<script>
+  // Marca la dirección de la navegación para elegir la animación en CSS.
+  let dir = "";
+
+  document.addEventListener("astro:before-preparation", (e) => {
+    const to = e.to.pathname;
+    const from = e.from.pathname;
+    dir = to.startsWith("/dev")
+      ? "to-dev"
+      : from.startsWith("/dev")
+        ? "from-dev"
+        : "";
+    document.documentElement.dataset.nav = dir;
+  });
+
+  document.addEventListener("astro:after-swap", () => {
+    document.documentElement.dataset.nav = dir;
+  });
+</script>

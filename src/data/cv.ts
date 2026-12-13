@@ -1,6 +1,6 @@
 export const cvData = {
   personal: {
-    name: "Hernaldo Cristian Alarcón",
+    name: "Cristian Alarcón",
 
     role: "Docente técnico y desarrollador web",
 
