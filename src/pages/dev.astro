@@ -55,7 +55,7 @@ const panels = [
   {
     kicker: "stack()",
     title: "Seis caras",
-    body: "Lo que uso todos los días, en un solo cubo.",
+    body: "Lo que uso todos los días, en un solo cubo. Arrastralo para verlo por todos lados.",
     stack: "TS · React · Expo · Astro · Supabase · ESP32",
     color: "#38BDF8",
   },
@@ -178,7 +178,7 @@ const panels = [
 </DevLayout>
 
 <style>
-  .track { height: 800vh; position: relative; }
+  .track { height: 1900vh; position: relative; }
   .stage { position: sticky; top: 0; height: 100vh; height: 100dvh; min-height: 560px; overflow: hidden; perspective: 1400px; background: #050607; }
   .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   .p3 { transform-style: preserve-3d; }
@@ -220,8 +220,8 @@ const panels = [
   .lab { position: absolute; left: 280px; top: 40%; white-space: nowrap; font: 600 13px "JetBrains Mono Variable", monospace; opacity: 0; }
   .l1 { color: #34D399; } .l2 { color: #FACC15; left: 270px; } .l3 { color: #A9B8AE; left: 256px; }
 
-  .cube { position: absolute; left: -110px; top: -110px; width: 220px; height: 220px; }
-  .face { border: 1px solid rgba(255,255,255,.25); display: flex; align-items: center; justify-content: center; font: 700 26px "Space Grotesk Variable", sans-serif; color: #050607; backface-visibility: visible; opacity: 0; }
+  .cube { user-select: none; -webkit-user-select: none; cursor: grab; touch-action: none; pointer-events: none; position: absolute; left: -110px; top: -110px; width: 220px; height: 220px; }
+  .face { border: 1px solid rgba(255,255,255,.25); display: flex; align-items: center; justify-content: center; font: 700 26px "Space Grotesk Variable", sans-serif; color: #050607; backface-visibility: hidden; opacity: 0; }
 
   .wallwrap { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; pointer-events: none; }
   .wallgrid { display: grid; grid-template-columns: repeat(3, minmax(0, 220px)); gap: 18px; transform: rotateX(22deg) rotateY(-16deg); }
@@ -295,10 +295,20 @@ const panels = [
       hint: $("hint"), end: $("end"),
     };
 
-    let p = 0, mx = 0, my = 0, raf = 0;
+    let p = 0, target = 0, mx = 0, my = 0, tmx = 0, tmy = 0, raf = 0;
+    // giro manual del cubo (arrastre con inercia)
+    let ux = 0, uy = 0, vx = 0, vy = 0, drag = false, lastX = 0, lastY = 0;
 
     function render() {
       raf = 0;
+      // el progreso y el mouse se acercan de a poco a su destino: movimiento fluido
+      p += (target - p) * 0.09;
+      mx += (tmx - mx) * 0.08;
+      my += (tmy - my) * 0.08;
+      if (!drag) {
+        ux += vx; uy += vy;
+        vx *= 0.94; vy *= 0.94;
+      }
       const seg = (a: number, b: number) => cl((p - a) / (b - a));
 
       const intro = ez(seg(0.01, 0.12));
@@ -344,8 +354,9 @@ const panels = [
       labs.forEach((l) => (l.style.opacity = String(expl * (1 - fade))));
 
       // cubo con el stack
-      el.cube.style.transform = `scale(${cubeIn * (1 - 0.4 * cubeOut)}) rotateX(${-25 + p * 520 - my * 10}deg) rotateY(${p * 780 + mx * 20}deg)`;
+      el.cube.style.transform = `scale(${cubeIn * (1 - 0.4 * cubeOut)}) rotateX(${-25 + p * 360 - my * 10 + ux}deg) rotateY(${p * 540 + mx * 20 + uy}deg)`;
       faces.forEach((f) => (f.style.opacity = String(cubeIn * (1 - cubeOut))));
+      el.cube.style.pointerEvents = cubeIn * (1 - cubeOut) > 0.3 ? "auto" : "none";
 
       // pared de proyectos
       el.wallgrid.style.transform = `rotateX(22deg) rotateY(-16deg) translateY(${(1 - wallIn) * 120}px)`;
@@ -374,25 +385,48 @@ const panels = [
       el.bar.style.width = `${p * 100}%`;
       el.hint.style.opacity = p < 0.03 ? "1" : "0";
       el.end.style.opacity = String(cl((p - 0.95) / 0.04));
+
+      const moving = Math.abs(target - p) > 0.0002 || Math.abs(tmx - mx) > 0.002 || Math.abs(tmy - my) > 0.002 || drag || Math.abs(vx) > 0.02 || Math.abs(vy) > 0.02;
+      if (moving) schedule();
     }
 
     const schedule = () => { if (!raf) raf = requestAnimationFrame(render); };
     const onScroll = () => {
       const max = document.documentElement.scrollHeight - window.innerHeight;
-      p = max > 0 ? window.scrollY / max : 0;
+      target = max > 0 ? window.scrollY / max : 0;
       schedule();
     };
     const onMove = (e: MouseEvent) => {
-      mx = (e.clientX / window.innerWidth) * 2 - 1;
-      my = (e.clientY / window.innerHeight) * 2 - 1;
+      tmx = (e.clientX / window.innerWidth) * 2 - 1;
+      tmy = (e.clientY / window.innerHeight) * 2 - 1;
       schedule();
     };
+    const onDown = (e: PointerEvent) => {
+      drag = true; lastX = e.clientX; lastY = e.clientY; vx = vy = 0;
+      el.cube.setPointerCapture(e.pointerId);
+      el.cube.style.cursor = "grabbing";
+      schedule();
+    };
+    const onDrag = (e: PointerEvent) => {
+      if (!drag) return;
+      vy = (e.clientX - lastX) * 0.5;
+      vx = -(e.clientY - lastY) * 0.5;
+      uy += vy; ux += vx;
+      lastX = e.clientX; lastY = e.clientY;
+      schedule();
+    };
+    const onUp = () => { drag = false; el.cube.style.cursor = "grab"; schedule(); };
+    el.cube.addEventListener("pointerdown", onDown);
+    el.cube.addEventListener("pointermove", onDrag);
+    el.cube.addEventListener("pointerup", onUp);
+    el.cube.addEventListener("pointercancel", onUp);
 
     window.scrollTo(0, 0);
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", onScroll);
     window.addEventListener("mousemove", onMove, { passive: true });
     onScroll();
+    p = target;
     render();
 
     // al salir de la página (navegación sin recarga) se sueltan los listeners
